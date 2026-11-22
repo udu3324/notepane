@@ -22,7 +22,7 @@ services:
       - '3000:3000'
   
   db:
-    image: postgres:latest
+    image: postgres:18
     command:
       - "postgres"
       - "-c"
@@ -58,7 +58,7 @@ services:
       retries: 10
 
   db_backup: # https://github.com/sa8ab/xmrchat/blob/aa70d654b60e056c062bb1e8a70f4e107efcf368/server/docker-compose.yml
-    image: postgres:latest
+    image: postgres:18
     restart: unless-stopped
     depends_on:
       db:
