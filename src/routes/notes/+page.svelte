@@ -21,6 +21,7 @@
 
     let deletedNotes = []
 
+    let htmlTitle
     let selected
     let selectedReadyToShow = false
     let textAreaMarkdown
@@ -39,7 +40,10 @@
             publicPane = selected.public_pane
             pinned = selected.pinned
             confirmDelete = false
+            htmlTitle = `editing note from ${selected.created_at.substring(0, 10)} - ${selected.modified_at.substring(0, 10)}`
             setTimeout(() => {selectedReadyToShow = true}, 10)
+        } else {
+            htmlTitle = undefined
         }
     }
 
@@ -213,6 +217,9 @@
     */
 </script>
 
+<svelte:head>
+    <title>{htmlTitle}</title>
+</svelte:head>
 
 {#if selectedReadyToShow}
 <!-- svelte-ignore a11y_click_events_have_key_events -->
