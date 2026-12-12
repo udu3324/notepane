@@ -61,7 +61,7 @@
     </button>
     
     <div class="footer flex justify-between">
-        <span title={JSON.stringify(note, null, "    ")}>{footerText}<span class="mdflare">.metadata</span></span>
+        <span title={JSON.stringify(note, null, "    ")}>{footerText}<span class="mdflare">.i</span></span>
         
         <div class="right-0">
             <button on:click={toggleBreakText} title="Toggle breaking text that overflows" class="special">BREAK</button>
