@@ -6,34 +6,31 @@
 	import PortBar from "./PortBar.svelte";
 
 	let darkmode = false
+	let themeclr = ''
+
+	function setDarkMode(bool) {
+		darkmode = bool
+		document.documentElement.classList.toggle("dark", bool)
+		localStorage.setItem('theme', bool ? 'dark' : 'light')
+		themeclr = getComputedStyle(document.documentElement).getPropertyValue('--theme-background')
+	}
 
 	onMount(() => {
 		console.log("theme:", localStorage.theme)
 		
-		if (localStorage.theme) {
-			darkmode = (localStorage.getItem('theme') === "dark") ? true : false
-
-			if (darkmode) {
-				document.documentElement.classList.add("dark")
-			}
-		} else {
-			darkmode = false
-			localStorage.setItem('theme', "light")
-		}
+		setDarkMode(localStorage.getItem('theme') === "dark")
 	})
 
 	function toggle() {
-		darkmode = !darkmode
-
-		if (darkmode) {
-			document.documentElement.classList.add("dark")
-			localStorage.setItem('theme', 'dark')
-		} else {
-			document.documentElement.classList.remove("dark")
-			localStorage.setItem('theme', 'light')
-		}
+		setDarkMode(!darkmode)
 	}
 </script>
+
+<!-- for mobile os bars n stuff -->
+<svelte:head>
+	<meta name="theme-color" content={themeclr}>
+	<meta name="color-scheme" content={darkmode ? 'dark' : 'light'}>
+</svelte:head>
 
 <div class="flex gap-2 p-3">
 	<button class="outer p-1" on:click={() => goto(resolve("/"))}>notepane</button>
