@@ -3,7 +3,7 @@
 	import { between } from "$lib";
 	import { MediaQuery } from "svelte/reactivity";
 
-    let { onFocus, note, styleMobile = "", styleClasses = "min-w-52 min-h-52 w-52 h-52" } = $props()
+    let { onFocus, note, styleMobile = "", styleClasses = "min-w-52 min-h-52 w-52 h-52", uniqueMouse } = $props()
 
     let x, y
     function internalClick(event) {
@@ -28,6 +28,7 @@
 
     let breakText = $state("whitespace-break-spaces")
     let footerText = $derived(note.created_at.substring(0, 10)) //`${note.created_at.substring(0, 10)} - ${note.modified_at.substring(0, 10)}`
+    let dataText = $derived(JSON.stringify(note, null, "    "))
     
     // remove second date if its the same as the first one
     //if (note.created_at.substring(0, 10) === note.modified_at.substring(0, 10)) { 
@@ -51,16 +52,19 @@
         }
     })
     
+    async function copy() {
+        await navigator.clipboard.writeText(dataText);
+    }
 </script>
 
 <div class="pane-l w-fit h-fit leading-0">
     <!-- <textarea bind:this={textArea} disabled={true} placeholder="empty notepane">{note.markdown}</textarea> -->
     <button onclick={internalClick} ontouchend={internalClick} onpointerdown={pointerDownEvent} >
-        <div class="textarea pane-size-limit-full leading-6 select-text {breakText} {styleClasses}" style="{styleMobile}">{note.markdown}</div>
+        <div class="{uniqueMouse ? 'cursor-copy' : ''} textarea pane-size-limit-full leading-6 select-text {breakText} {styleClasses}" style="{styleMobile}">{note.markdown}</div>
     </button>
     
-    <div class="footer flex justify-between">
-        <span title={JSON.stringify(note, null, "    ")}>{footerText}<span class="mdflare">.i</span></span>
+    <div class="footer flex justify-between select-none">
+        <button onclick={copy} title={dataText} class="cursor-cell hover:underline">{footerText}<span class="mdflare">.i</span></button>
         
         <div class="right-0">
             <button onclick={toggleBreakText} title="Toggle breaking text that overflows" class="special">BREAK</button>

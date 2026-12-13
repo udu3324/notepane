@@ -290,7 +290,7 @@
         <div class="panes-inner">
             {#each notes as note (note.id)}
                 {#if note.pinned}
-                    <Pane note={note} onFocus={() => {selected = note}}/>
+                    <Pane uniqueMouse="true" note={note} onFocus={() => {selected = note}}/>
                 {/if}
             {/each}
         </div>
@@ -310,26 +310,26 @@
                     {#if allActive}
                         {#if search_str}
                             {#if note.markdown.toLowerCase().includes(search_str.toLowerCase())}
-                            <Pane note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
+                            <Pane uniqueMouse="true" note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
                             {/if}
                         {:else}
-                        <Pane note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
+                        <Pane uniqueMouse="true" note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
                         {/if}
                     {:else if urlActive && note.public_url}
                         {#if search_str}
                             {#if note.markdown.toLowerCase().includes(search_str.toLowerCase())}
-                            <Pane note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
+                            <Pane uniqueMouse="true" note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
                             {/if}
                         {:else}
-                        <Pane note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
+                        <Pane uniqueMouse="true" note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
                         {/if}
                     {:else if publicActive && note.public_pane}
                         {#if search_str}
                             {#if note.markdown.toLowerCase().includes(search_str.toLowerCase())}
-                            <Pane note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
+                            <Pane uniqueMouse="true" note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
                             {/if}
                         {:else}
-                        <Pane note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
+                        <Pane uniqueMouse="true" note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
                         {/if}
                     {/if}
                 {/if}

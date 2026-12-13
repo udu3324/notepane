@@ -8,6 +8,10 @@
     --theme-background: theme('colors.white');
 }
 
+::selection {
+	background: var(--accent);
+}
+
 .dark {
     --theme: theme('colors.zinc.200');
     --theme-background: theme('colors.zinc.900');
