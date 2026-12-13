@@ -255,7 +255,7 @@
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div on:click={unselect} on:pointerdown={pointerDownEvent} on:touchstart={unselect} class="fixed grid h-screen w-screen place-content-center bg-black/50">
     <div on:click|stopPropagation on:touchstart|stopPropagation id="selection" class="border-t-2 border-l-2 border-r-8 border-solid bg-(--theme-background) border-(--theme)">
-        <textarea on:input={(e) => submitModification(e.target.value, undefined, undefined, undefined)} bind:value={textAreaMarkdown} placeholder="empty" class="w-full min-h-96 min-w-96 max-h resize" style="max-width: var(--pane-width-max);"></textarea>
+        <textarea on:input={(e) => submitModification(e.target.value, undefined, undefined, undefined)} bind:value={textAreaMarkdown} placeholder="empty" class="w-full min-h-96 min-w-96 max-h-[calc(100vh-3.5rem)] resize" style="max-width: var(--pane-width-max);"></textarea>
 
         <div class="bg-(--theme) text-(--theme-background) flex justify-between font-mono">
             <button on:click={() => remove(selected.id)} class="pl-2">Delete</button>
