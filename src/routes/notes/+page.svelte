@@ -260,8 +260,8 @@
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div onclick={unselect} onpointerdown={pointerDownEvent} ontouchstart={unselect} class="fixed grid h-screen w-screen place-content-center bg-black/50">
-    <div onclick={(e) => e.stopPropagation()} ontouchstart={(e) => e.stopPropagation()} id="selection" class="border-t-2 border-l-2 border-r-8 border-solid bg-(--theme-background) border-(--theme)">
-        <textarea oninput={(e) => submitNotesModification(e.target.value, undefined, undefined, undefined)} bind:value={textAreaMarkdown} placeholder="empty" class="w-full min-h-96 min-w-96 max-h-[calc(100vh-3.5rem)] resize" style="max-width: var(--pane-width-max);"></textarea>
+    <div onclick={(e) => e.stopPropagation()} ontouchstart={(e) => e.stopPropagation()} id="selection" class="pane-l bg-(--theme-background)">
+        <textarea oninput={(e) => submitNotesModification(e.target.value, undefined, undefined, undefined)} bind:value={textAreaMarkdown} placeholder="empty" class="w-full min-h-96 min-w-96 resize pane-size-limit-full"></textarea>
 
         <div class="bg-(--theme) text-(--theme-background) flex justify-between font-mono">
             <button onclick={() => submitNotesDeletion(selected.id)} class="pl-2">Delete</button>
@@ -287,8 +287,8 @@
 
 <div>
     <div class="flex place-content-center m-3">
-        <div class="border-t-2 border-l-2 border-r-8 border-solid border-(--theme)">
-            <textarea bind:value={input} type="text" placeholder="markdown" class="w-full min-h-52 min-w-96 resize" style="max-width: var(--pane-width-max);"></textarea>
+        <div class="pane-l">
+            <textarea bind:value={input} type="text" placeholder="markdown" class="w-full min-h-52 min-w-96 resize max-h-[50vh] max-w-[calc(100vh-5.5rem)]"></textarea>
             <!--<MarkdownEditor bind:valueMD {carta} />-->            
             <div class="flex justify-between text-(--theme-background) bg-(--theme) font-mono w-full">
                 <button onclick={submitNotesAddition} class="pl-2 hover:underline">Publish</button>
@@ -305,7 +305,7 @@
     </div>
     
     <div class="px-3 pt-3 border-t-2 border-(--theme)">
-        <button class="outer mr-1">pinned <span class="text-sm">({pinnedCount})</span></button>
+        <button class="pane-s mr-1">pinned <span class="text-sm">({pinnedCount})</span></button>
     </div>
     <div class="panes border-b-2 border-(--theme)">
         <div class="panes-inner">
@@ -318,10 +318,10 @@
     </div>
 
     <div class="px-3 pt-3">
-        <button class:active={hideSearch === '' ? true : false} class="outer mr-1" onclick={() => {hideSearch = ''}}>search</button>
-        <button onclick={() => setFilter("all")} class:active={allActive} class="outer mr-1">all <span class="text-sm">({allCount})</span></button>
-        <button onclick={() => setFilter("url")} class:active={urlActive} class="outer mr-1">public url <span class="text-sm">({publicURLCount})</span></button>
-        <button onclick={() => setFilter("public")} class:active={publicActive} class="outer">public pane <span class="text-sm">({publicPaneCount})</span></button>
+        <button class:pane-active={hideSearch === '' ? true : false} class="pane-s pane-hover mr-1" onclick={() => {hideSearch = ''}}>search</button>
+        <button onclick={() => setFilter("all")} class:pane-active={allActive} class="pane-s pane-hover mr-1">all <span class="text-sm">({allCount})</span></button>
+        <button onclick={() => setFilter("url")} class:pane-active={urlActive} class="pane-s pane-hover mr-1">public url <span class="text-sm">({publicURLCount})</span></button>
+        <button onclick={() => setFilter("public")} class:pane-active={publicActive} class="pane-s pane-hover">public pane <span class="text-sm">({publicPaneCount})</span></button>
     </div>
     <div class="panes">
         <div class="panes-inner">
@@ -382,14 +382,4 @@
             @apply grid grid-flow-row grid-cols-2 gap-2;
         }
 	}
-
-    .outer {
-        @apply border-t-2 border-l-2 border-r-4 border-b-8 border-solid border-(--theme);
-        @apply w-fit h-fit px-1 text-(--theme);
-        @apply cursor-pointer hover:outline-2 hover:outline-(--accent);
-    }
-
-    .active {
-        @apply outline-2 outline-(--accent);
-    }
 </style>

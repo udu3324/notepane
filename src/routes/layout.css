@@ -6,7 +6,6 @@
     --accent: theme('colors.blue.500');
     --theme: theme('colors.zinc.900');
     --theme-background: theme('colors.white');
-    --pane-width-max: calc(100vw - 8px - 2px - (3 * (var(--spacing, 0.25rem) * 3)));
 }
 
 .dark {
@@ -25,4 +24,28 @@ textarea {
 
 textarea {
     @apply px-1;
+}
+
+.pane-l {
+    @apply border-t-2 border-l-2            border-r-8 border-solid border-(--theme);
+    @apply text-(--theme);
+}
+
+.pane-s {
+    @apply border-t-2 border-l-2 border-r-4 border-b-8 border-solid border-(--theme);
+    @apply w-fit h-fit px-1 text-(--theme);
+}
+
+.pane-hover {
+    @apply cursor-pointer hover:outline-2 hover:outline-(--accent);
+}
+
+.pane-active {
+    @apply outline-2 outline-(--accent);
+}
+
+.pane-size-limit-full {
+    @apply max-h-[calc(100vh-3.5rem)];
+    @apply max-w-[calc(100vw-3rem)];
+    /*max-width: calc(100vw - 8px - 2px - (3 * (var(--spacing, 0.25rem) * 3)));*/
 }

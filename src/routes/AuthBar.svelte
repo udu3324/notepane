@@ -47,26 +47,15 @@
 
 {#if status === "unauthorized"}
 <form onsubmit={login} class="flex gap-2 items-stretch align-middle text-center">
-    <button class="cursor-pointer outer p-1">login</button>
-    <input bind:value={key} onsubmit={login()} placeholder="key" type="password" class="outer pl-1">
+    <button class="pane-s pane-hover p-1">login</button>
+    <input bind:value={key} onsubmit={login()} placeholder="key" type="password" class="pane-s pane-hover pl-1 p-1">
     <span class="font-mono">{statusText}</span>
 </form>
 {:else if status === "authorized"}
-<button class="cursor-pointer outer p-1" onclick={logout}>logout</button>
+<button class="pane-s pane-hover p-1" onclick={logout}>logout</button>
 {#if page.url.pathname === "/notes"}
-<!--<button class="cursor-pointer outer p-1" on:click={() => goto(resolve("/"))}>exit</button>-->
+<!--<button class="pane-s pane-hover p-1" on:click={() => goto(resolve("/"))}>exit</button>-->
 {:else}
-<button class="cursor-pointer outer p-1" onclick={() => goto(resolve("/notes"))}>manage</button>
+<button class="pane-s pane-hover p-1" onclick={() => goto(resolve("/notes"))}>manage</button>
 {/if}
 {/if}
-
-
-<style lang="postcss">
-    @reference "tailwindcss";
-
-	.outer {
-        @apply border-t-2 border-l-2 border-r-4 border-b-8 border-solid;
-        @apply hover:outline-2 hover:outline-(--accent);
-        @apply border-(--theme) text-(--theme);
-    }
-</style>

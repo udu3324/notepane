@@ -53,10 +53,10 @@
     
 </script>
 
-<div class="outer leading-0">
+<div class="pane-l w-fit h-fit leading-0">
     <!-- <textarea bind:this={textArea} disabled={true} placeholder="empty notepane">{note.markdown}</textarea> -->
     <button onclick={internalClick} ontouchend={internalClick} onpointerdown={pointerDownEvent} >
-        <div class="textarea leading-6 select-text max-h-[calc(100vh-3.5rem)] {breakText} {styleClasses}" style="{styleMobile}">{note.markdown}</div>
+        <div class="textarea pane-size-limit-full leading-6 select-text {breakText} {styleClasses}" style="{styleMobile}">{note.markdown}</div>
     </button>
     
     <div class="footer flex justify-between">
@@ -83,14 +83,8 @@
         @apply underline;
     }
 
-    .outer {
-        @apply border-t-2 border-l-2 border-r-8 border-solid border-(--theme);
-        @apply w-fit h-fit;
-    }
-
     .textarea {
         @apply resize px-1 text-left text-(--theme);
-        max-width: var(--pane-width-max);
         /*screen width - borders - padding*/
         overflow: auto;
     }

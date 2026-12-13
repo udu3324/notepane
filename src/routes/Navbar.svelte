@@ -33,26 +33,20 @@
 </svelte:head>
 
 <div class="flex gap-2 p-3">
-	<button class="outer p-1" onclick={() => goto(resolve("/"))}>notepane</button>
+	<button class="pane-s pane-hover p-1" onclick={() => goto(resolve("/"))}>notepane</button>
 	
 	<AuthBar/>
 	<PortBar/>
 
-	<div class="absolute right-0 pr-3">
-		<button onclick={toggle} class="outer p-1 px-2">
-		{#if darkmode}
-		<i class="fa-regular fa-sun"></i>
-		{:else}
-		<i class="fa-regular fa-moon"></i>
-		{/if}
+	<div class="absolute right-0 pr-3 z-0">
+		<button onclick={toggle} class="pane-s pane-hover p-1">
+		<div class="px-1">
+			{#if darkmode}
+			<i class="fa-regular fa-sun"></i>
+			{:else}
+			<i class="fa-regular fa-moon"></i>
+			{/if}
+		</div>
 	</button>
 	</div>
 </div>
-
-<style lang="postcss">
-	.outer {
-        @apply border-t-2 border-l-2 border-r-4 border-b-8 border-solid;
-		@apply cursor-pointer hover:outline-2 hover:outline-(--accent);
-        @apply w-fit h-fit text-(--theme);
-    }
-</style>

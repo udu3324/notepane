@@ -148,20 +148,9 @@
 {/if}
 
 {#if page.url.pathname === "/notes"}
-<label for="file-upload" class="outer p-1 cursor-pointer">
+<label for="file-upload" class="pane-s pane-hover p-1">
     import
 </label>
 <input bind:files id="file-upload" type="file" class="hidden" webkitdirectory directory multiple/>
-<button class="cursor-pointer outer p-1" onclick={exportNotes}>export</button>
+<button class="pane-s pane-hover p-1" onclick={exportNotes}>export</button>
 {/if}
-
-<style lang="postcss">
-    @import 'tailwindcss';
-
-	.outer {
-        @apply border-t-2 border-l-2 border-r-4 border-b-8 border-solid;
-        @apply w-fit h-fit;
-        @apply hover:outline-2 hover:outline-(--accent);
-        @apply border-(--theme) text-(--theme);
-    }
-</style>
