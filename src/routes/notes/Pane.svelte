@@ -6,7 +6,6 @@
     let { onFocus, note, styleMobile = "", styleClasses = "min-w-52 min-h-52 w-52 h-52" } = $props()
 
     let x, y
-
     function internalClick(event) {
         let diffX = event.x
         let diffY = event.y
@@ -28,7 +27,7 @@
     }
 
     let breakText = $state("whitespace-break-spaces")
-    let footerText = note.created_at.substring(0, 10) //`${note.created_at.substring(0, 10)} - ${note.modified_at.substring(0, 10)}`
+    let footerText = $derived(note.created_at.substring(0, 10)) //`${note.created_at.substring(0, 10)} - ${note.modified_at.substring(0, 10)}`
     
     // remove second date if its the same as the first one
     //if (note.created_at.substring(0, 10) === note.modified_at.substring(0, 10)) { 
@@ -56,7 +55,7 @@
 
 <div class="outer leading-0">
     <!-- <textarea bind:this={textArea} disabled={true} placeholder="empty notepane">{note.markdown}</textarea> -->
-    <button on:click={internalClick} on:touchend={internalClick} on:pointerdown={pointerDownEvent} >
+    <button onclick={internalClick} ontouchend={internalClick} onpointerdown={pointerDownEvent} >
         <div class="textarea leading-6 select-text max-h-[calc(100vh-3.5rem)] {breakText} {styleClasses}" style="{styleMobile}">{note.markdown}</div>
     </button>
     
@@ -64,7 +63,7 @@
         <span title={JSON.stringify(note, null, "    ")}>{footerText}<span class="mdflare">.i</span></span>
         
         <div class="right-0">
-            <button on:click={toggleBreakText} title="Toggle breaking text that overflows" class="special">BREAK</button>
+            <button onclick={toggleBreakText} title="Toggle breaking text that overflows" class="special">BREAK</button>
 
             {#if note.public_url}
             <a href={resolve(`/notes/${note.public_uuid}`)} target="_blank" rel="noopener noreferrer">URL</a>

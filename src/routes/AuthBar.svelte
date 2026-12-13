@@ -4,9 +4,9 @@
 	import { page } from "$app/state";
 	import { onMount } from "svelte";
 
-    let key
-    let status = ''
-    let statusText = ''
+    let key = $state()
+    let status = $state('')
+    let statusText = $state('')
 
     onMount(() => {
         if (localStorage.getItem("key") === null) {
@@ -46,17 +46,17 @@
 </script>
 
 {#if status === "unauthorized"}
-<form on:submit={login} class="flex gap-2 items-stretch align-middle text-center">
+<form onsubmit={login} class="flex gap-2 items-stretch align-middle text-center">
     <button class="cursor-pointer outer p-1">login</button>
-    <input bind:value={key} on:submit={login()} placeholder="key" type="password" class="outer pl-1">
+    <input bind:value={key} onsubmit={login()} placeholder="key" type="password" class="outer pl-1">
     <span class="font-mono">{statusText}</span>
 </form>
 {:else if status === "authorized"}
-<button class="cursor-pointer outer p-1" on:click={logout}>logout</button>
+<button class="cursor-pointer outer p-1" onclick={logout}>logout</button>
 {#if page.url.pathname === "/notes"}
 <!--<button class="cursor-pointer outer p-1" on:click={() => goto(resolve("/"))}>exit</button>-->
 {:else}
-<button class="cursor-pointer outer p-1" on:click={() => goto(resolve("/notes"))}>manage</button>
+<button class="cursor-pointer outer p-1" onclick={() => goto(resolve("/notes"))}>manage</button>
 {/if}
 {/if}
 

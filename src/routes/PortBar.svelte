@@ -152,7 +152,7 @@
     import
 </label>
 <input bind:files id="file-upload" type="file" class="hidden" webkitdirectory directory multiple/>
-<button class="cursor-pointer outer p-1" on:click={exportNotes}>export</button>
+<button class="cursor-pointer outer p-1" onclick={exportNotes}>export</button>
 {/if}
 
 <style lang="postcss">

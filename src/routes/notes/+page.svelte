@@ -5,7 +5,7 @@
 	import Pane from "./Pane.svelte";
 	import Navbar from "../Navbar.svelte";
 	import { between } from "$lib";
-	import Searchbar from "./Searchbar.svelte";
+	import SearchBar from "./SearchBar.svelte";
 	//import { Carta, MarkdownEditor } from "carta-md";
     //import 'carta-md/default.css';
 
@@ -16,11 +16,16 @@
     $: allCount = notes.filter(note => !note.pinned).length
     $: publicPaneCount = notes.filter(note => note.public_pane && !note.pinned).length
     $: publicURLCount = notes.filter(note => note.public_url && !note.pinned).length
+
     let input = ""
     let publicURLCreation = false
     let publicPaneCreation = false
 
     let deletedNotes = []
+
+    let allActive = true
+    let urlActive = false
+    let publicActive = false
 
     let htmlTitle
     let selected
@@ -29,11 +34,6 @@
     let publicURL
     let publicPane
     let pinned
-
-    let allActive = true
-    let urlActive = false
-    let publicActive = false
-
     $: {
         if (selected) {
             textAreaMarkdown = selected.markdown
@@ -41,7 +41,10 @@
             publicPane = selected.public_pane
             pinned = selected.pinned
             confirmDelete = false
+
             htmlTitle = `editing note from ${selected.created_at.substring(0, 10)} - ${selected.modified_at.substring(0, 10)}`
+            
+            // eslint-disable-next-line svelte/infinite-reactive-loop
             setTimeout(() => {selectedReadyToShow = true}, 10)
         } else {
             htmlTitle = undefined
@@ -62,7 +65,7 @@
             if (res.status === 200) {
                 authenticated = true
 
-                get()
+                submitNotesRequest()
             } else {
                 //invalid key
                 localStorage.removeItem('key')
@@ -71,7 +74,7 @@
         })
     })
 
-    function get() {
+    function submitNotesRequest() {
         fetch('/api/notes/get', {
             method: "GET",
             headers: {
@@ -85,7 +88,7 @@
         })
     }
 
-    function add() {
+    function submitNotesAddition() {
         if (input.length === 0) return
         
         fetch('/api/notes/create', {
@@ -105,13 +108,13 @@
             publicURLCreation = false
             publicPaneCreation = false
 
-            //be efficient and dont do get()
+            //be efficient and dont do submitNotesRequest()
             notes = [data[0], ...notes]
         })
     }
 
     let confirmDelete = false
-    function remove(id) {
+    function submitNotesDeletion(id) {
         if (!confirmDelete) {
             confirmDelete = true
             alert("Are you sure you want to delete this? Press the button again to continue.")
@@ -131,7 +134,7 @@
         .then((data) => {
             deletedNotes.push(data)
 
-            //be efficient and dont do get()
+            //be efficient and dont do submitNotesRequest()
 
             let index = notes.findIndex((note) => note.id === id)
 
@@ -145,7 +148,7 @@
         confirmDelete = false
     }
 
-    function submitModification(markdown, publicURL, publicPane, pinned) {
+    function submitNotesModification(markdown, publicURL, publicPane, pinned) {
         //console.log(markdown, publicURL, publicPane, pinned)
         fetch('/api/notes/modify', {
             method: "POST",
@@ -170,22 +173,7 @@
         })
     }
 
-    let x, y
-    function unselect(event) {
-        let diffX = event.x
-        let diffY = event.y
-
-        if (event.x === undefined) { //its a mobile touch
-            diffX = event.changedTouches[0].clientX
-            diffY = event.changedTouches[0].clientY
-        }
-        
-        if (between(x, diffX, 5) && between(y, diffY, 5)) {
-            selected = undefined
-            selectedReadyToShow = false
-        }
-    }
-
+    // filter buttons
     function setFilter(option) {
         allActive = false
         urlActive = false
@@ -204,10 +192,31 @@
         }
     }
 
+    // editor pane event
+    let x, y
+    function unselect(event) {
+        let diffX = event.x
+        let diffY = event.y
+
+        if (event.x === undefined) { //its a mobile touch
+            diffX = event.changedTouches[0].clientX
+            diffY = event.changedTouches[0].clientY
+        }
+        
+        if (between(x, diffX, 5) && between(y, diffY, 5)) {
+            selected = undefined
+            selectedReadyToShow = false
+        }
+    }
+
+    
+
+    // editor pane event
     function pointerDownEvent(event) {
         x = event.clientX
         y = event.clientY
     }
+
     /*
     const carta = new Carta({
 		// Remember to use a sanitizer to prevent XSS attacks
@@ -248,25 +257,23 @@
     <title>{htmlTitle}</title>
 </svelte:head>
 
-<Searchbar bind:search_string={search_str} bind:innercsssearch={hideSearch} bind:search_status={searchStatus}/>
-
 {#if selectedReadyToShow}
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div on:click={unselect} on:pointerdown={pointerDownEvent} on:touchstart={unselect} class="fixed grid h-screen w-screen place-content-center bg-black/50">
     <div on:click|stopPropagation on:touchstart|stopPropagation id="selection" class="border-t-2 border-l-2 border-r-8 border-solid bg-(--theme-background) border-(--theme)">
-        <textarea on:input={(e) => submitModification(e.target.value, undefined, undefined, undefined)} bind:value={textAreaMarkdown} placeholder="empty" class="w-full min-h-96 min-w-96 max-h-[calc(100vh-3.5rem)] resize" style="max-width: var(--pane-width-max);"></textarea>
+        <textarea on:input={(e) => submitNotesModification(e.target.value, undefined, undefined, undefined)} bind:value={textAreaMarkdown} placeholder="empty" class="w-full min-h-96 min-w-96 max-h-[calc(100vh-3.5rem)] resize" style="max-width: var(--pane-width-max);"></textarea>
 
         <div class="bg-(--theme) text-(--theme-background) flex justify-between font-mono">
-            <button on:click={() => remove(selected.id)} class="pl-2">Delete</button>
+            <button on:click={() => submitNotesDeletion(selected.id)} class="pl-2">Delete</button>
 
             <div class="text-xs place-content-center">
-                <input id="ppi" on:input={() => submitModification(undefined, undefined, undefined, !pinned)} type="checkbox" bind:checked={pinned}>
+                <input id="ppi" on:input={() => submitNotesModification(undefined, undefined, undefined, !pinned)} type="checkbox" bind:checked={pinned}>
                 <label for="ppi" class="select-none" title="Pin this note">Pin</label>
 
-                <input id="ppu" on:input={() => submitModification(undefined, !publicURL, undefined, undefined)} type="checkbox" bind:checked={publicURL}>
+                <input id="ppu" on:input={() => submitNotesModification(undefined, !publicURL, undefined, undefined)} type="checkbox" bind:checked={publicURL}>
                 <label for="ppu" class="select-none" title="Create a sharable url">Public URL</label>
-                <input id="ppp" on:input={() => submitModification(undefined, undefined, !publicPane, undefined)} type="checkbox" bind:checked={publicPane}>
+                <input id="ppp" on:input={() => submitNotesModification(undefined, undefined, !publicPane, undefined)} type="checkbox" bind:checked={publicPane}>
                 <label for="ppp" class="select-none" title="Display it publicly on the front page">Public Pane</label>
             </div>
         </div>
@@ -276,6 +283,7 @@
 
 {#if authenticated}
 
+<SearchBar bind:search_string={search_str} bind:innercsssearch={hideSearch} bind:search_status={searchStatus}/>
 <Navbar/>
 
 <div>
@@ -284,7 +292,7 @@
             <textarea bind:value={input} type="text" placeholder="markdown" class="w-full min-h-52 min-w-96 resize" style="max-width: var(--pane-width-max);"></textarea>
             <!--<MarkdownEditor bind:valueMD {carta} />-->            
             <div class="flex justify-between text-(--theme-background) bg-(--theme) font-mono w-full">
-                <button on:click={add} class="pl-2 hover:underline">Publish</button>
+                <button on:click={submitNotesAddition} class="pl-2 hover:underline">Publish</button>
 
                 <div class="text-xs place-content-center">
                     <input type="checkbox" id="pu" bind:checked={publicURLCreation}>
@@ -349,7 +357,6 @@
             {/each}
         </div>
     </div>
-    
 </div>
 {/if}
 

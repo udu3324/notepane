@@ -5,8 +5,8 @@
 	import AuthBar from "./AuthBar.svelte";
 	import PortBar from "./PortBar.svelte";
 
-	let darkmode = false
-	let themeclr = ''
+	let darkmode = $state(false)
+	let themeclr = $state('')
 
 	function setDarkMode(bool) {
 		darkmode = bool
@@ -33,13 +33,13 @@
 </svelte:head>
 
 <div class="flex gap-2 p-3">
-	<button class="outer p-1" on:click={() => goto(resolve("/"))}>notepane</button>
+	<button class="outer p-1" onclick={() => goto(resolve("/"))}>notepane</button>
 	
 	<AuthBar/>
 	<PortBar/>
 
 	<div class="absolute right-0 pr-3">
-		<button on:click={toggle} class="outer p-1 px-2">
+		<button onclick={toggle} class="outer p-1 px-2">
 		{#if darkmode}
 		<i class="fa-regular fa-sun"></i>
 		{:else}
