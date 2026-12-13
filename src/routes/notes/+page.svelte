@@ -9,32 +9,32 @@
 	//import { Carta, MarkdownEditor } from "carta-md";
     //import 'carta-md/default.css';
 
-    let authenticated = false
+    let authenticated = $state(false)
 
-    let notes = []
-    $: pinnedCount = notes.filter(note => note.pinned).length
-    $: allCount = notes.filter(note => !note.pinned).length
-    $: publicPaneCount = notes.filter(note => note.public_pane && !note.pinned).length
-    $: publicURLCount = notes.filter(note => note.public_url && !note.pinned).length
+    let notes = $state([])
+    let pinnedCount = $derived(notes.filter(note => note.pinned).length)
+    let allCount = $derived(notes.filter(note => !note.pinned).length)
+    let publicPaneCount = $derived(notes.filter(note => note.public_pane && !note.pinned).length)
+    let publicURLCount = $derived(notes.filter(note => note.public_url && !note.pinned).length)
 
-    let input = ""
-    let publicURLCreation = false
-    let publicPaneCreation = false
+    let input = $state("")
+    let publicURLCreation = $state(false)
+    let publicPaneCreation = $state(false)
 
     let deletedNotes = []
 
-    let allActive = true
-    let urlActive = false
-    let publicActive = false
+    let allActive = $state(true)
+    let urlActive = $state(false)
+    let publicActive = $state(false)
 
-    let htmlTitle
-    let selected
-    let selectedReadyToShow = false
-    let textAreaMarkdown
-    let publicURL
-    let publicPane
-    let pinned
-    $: {
+    let htmlTitle = $state()
+    let selected = $state()
+    let selectedReadyToShow = $state(false)
+    let textAreaMarkdown = $state()
+    let publicURL = $state()
+    let publicPane = $state()
+    let pinned = $state()
+    $effect(() => {
         if (selected) {
             textAreaMarkdown = selected.markdown
             publicURL = selected.public_url
@@ -44,12 +44,11 @@
 
             htmlTitle = `editing note from ${selected.created_at.substring(0, 10)} - ${selected.modified_at.substring(0, 10)}`
             
-            // eslint-disable-next-line svelte/infinite-reactive-loop
             setTimeout(() => {selectedReadyToShow = true}, 10)
         } else {
             htmlTitle = undefined
         }
-    }
+    })
 
     onMount(() => {
         //check if has key stored
@@ -226,10 +225,10 @@
 	let valueMD = ""
     */
 
-    let search_str
-    let hideSearch = 'hidden'
-    let searchStatus = '...'
-    $: {
+    let search_str = $state()
+    let hideSearch = $state('hidden')
+    let searchStatus = $state('...')
+    $effect(() => {
         if (search_str) {
             let count = 0
             
@@ -250,7 +249,7 @@
 
             searchStatus = `${count} pane(s) found`
         }
-    }
+    })
 </script>
 
 <svelte:head>
@@ -260,20 +259,20 @@
 {#if selectedReadyToShow}
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div on:click={unselect} on:pointerdown={pointerDownEvent} on:touchstart={unselect} class="fixed grid h-screen w-screen place-content-center bg-black/50">
-    <div on:click|stopPropagation on:touchstart|stopPropagation id="selection" class="border-t-2 border-l-2 border-r-8 border-solid bg-(--theme-background) border-(--theme)">
-        <textarea on:input={(e) => submitNotesModification(e.target.value, undefined, undefined, undefined)} bind:value={textAreaMarkdown} placeholder="empty" class="w-full min-h-96 min-w-96 max-h-[calc(100vh-3.5rem)] resize" style="max-width: var(--pane-width-max);"></textarea>
+<div onclick={unselect} onpointerdown={pointerDownEvent} ontouchstart={unselect} class="fixed grid h-screen w-screen place-content-center bg-black/50">
+    <div onclick={(e) => e.stopPropagation()} ontouchstart={(e) => e.stopPropagation()} id="selection" class="border-t-2 border-l-2 border-r-8 border-solid bg-(--theme-background) border-(--theme)">
+        <textarea oninput={(e) => submitNotesModification(e.target.value, undefined, undefined, undefined)} bind:value={textAreaMarkdown} placeholder="empty" class="w-full min-h-96 min-w-96 max-h-[calc(100vh-3.5rem)] resize" style="max-width: var(--pane-width-max);"></textarea>
 
         <div class="bg-(--theme) text-(--theme-background) flex justify-between font-mono">
-            <button on:click={() => submitNotesDeletion(selected.id)} class="pl-2">Delete</button>
+            <button onclick={() => submitNotesDeletion(selected.id)} class="pl-2">Delete</button>
 
             <div class="text-xs place-content-center">
-                <input id="ppi" on:input={() => submitNotesModification(undefined, undefined, undefined, !pinned)} type="checkbox" bind:checked={pinned}>
+                <input id="ppi" oninput={() => submitNotesModification(undefined, undefined, undefined, !pinned)} type="checkbox" bind:checked={pinned}>
                 <label for="ppi" class="select-none" title="Pin this note">Pin</label>
 
-                <input id="ppu" on:input={() => submitNotesModification(undefined, !publicURL, undefined, undefined)} type="checkbox" bind:checked={publicURL}>
+                <input id="ppu" oninput={() => submitNotesModification(undefined, !publicURL, undefined, undefined)} type="checkbox" bind:checked={publicURL}>
                 <label for="ppu" class="select-none" title="Create a sharable url">Public URL</label>
-                <input id="ppp" on:input={() => submitNotesModification(undefined, undefined, !publicPane, undefined)} type="checkbox" bind:checked={publicPane}>
+                <input id="ppp" oninput={() => submitNotesModification(undefined, undefined, !publicPane, undefined)} type="checkbox" bind:checked={publicPane}>
                 <label for="ppp" class="select-none" title="Display it publicly on the front page">Public Pane</label>
             </div>
         </div>
@@ -292,7 +291,7 @@
             <textarea bind:value={input} type="text" placeholder="markdown" class="w-full min-h-52 min-w-96 resize" style="max-width: var(--pane-width-max);"></textarea>
             <!--<MarkdownEditor bind:valueMD {carta} />-->            
             <div class="flex justify-between text-(--theme-background) bg-(--theme) font-mono w-full">
-                <button on:click={submitNotesAddition} class="pl-2 hover:underline">Publish</button>
+                <button onclick={submitNotesAddition} class="pl-2 hover:underline">Publish</button>
 
                 <div class="text-xs place-content-center">
                     <input type="checkbox" id="pu" bind:checked={publicURLCreation}>
@@ -319,10 +318,10 @@
     </div>
 
     <div class="px-3 pt-3">
-        <button class:active={hideSearch === '' ? true : false} class="outer mr-1" on:click={() => {hideSearch = ''}}>search</button>
-        <button on:click={() => setFilter("all")} class:active={allActive} class="outer mr-1">all <span class="text-sm">({allCount})</span></button>
-        <button on:click={() => setFilter("url")} class:active={urlActive} class="outer mr-1">public url <span class="text-sm">({publicURLCount})</span></button>
-        <button on:click={() => setFilter("public")} class:active={publicActive} class="outer">public pane <span class="text-sm">({publicPaneCount})</span></button>
+        <button class:active={hideSearch === '' ? true : false} class="outer mr-1" onclick={() => {hideSearch = ''}}>search</button>
+        <button onclick={() => setFilter("all")} class:active={allActive} class="outer mr-1">all <span class="text-sm">({allCount})</span></button>
+        <button onclick={() => setFilter("url")} class:active={urlActive} class="outer mr-1">public url <span class="text-sm">({publicURLCount})</span></button>
+        <button onclick={() => setFilter("public")} class:active={publicActive} class="outer">public pane <span class="text-sm">({publicPaneCount})</span></button>
     </div>
     <div class="panes">
         <div class="panes-inner">
