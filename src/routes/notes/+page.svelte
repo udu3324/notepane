@@ -6,6 +6,7 @@
 	import Navbar from "../Navbar.svelte";
 	import { between } from "$lib";
 	import SearchBar from "./SearchBar.svelte";
+	import PublishPanel from "./PublishPanel.svelte";
 	//import { Carta, MarkdownEditor } from "carta-md";
     //import 'carta-md/default.css';
 
@@ -286,23 +287,7 @@
 <Navbar/>
 
 <div>
-    <div class="flex place-content-center m-3">
-        <div class="pane-l">
-            <textarea bind:value={input} type="text" placeholder="markdown" class="w-full min-h-52 min-w-96 resize max-h-[50vh] max-w-[calc(100vh-5.5rem)]"></textarea>
-            <!--<MarkdownEditor bind:valueMD {carta} />-->            
-            <div class="flex justify-between text-(--theme-background) bg-(--theme) font-mono w-full">
-                <button onclick={submitNotesAddition} class="pl-2 hover:underline">Publish</button>
-
-                <div class="text-xs place-content-center">
-                    <input type="checkbox" id="pu" bind:checked={publicURLCreation}>
-                    <label for="pu" class="select-none" title="Create a sharable url">Public URL</label>
-
-                    <input type="checkbox" id="pp" bind:checked={publicPaneCreation}> 
-                    <label for="pp" class="select-none" title="Display it publicly on the front page">Public Pane</label>
-                </div>
-            </div>
-        </div>
-    </div>
+    <PublishPanel bind:text={input} bind:publish={submitNotesAddition} bind:publicURLCheckbox={publicURLCreation} bind:publicPaneCheckbox={publicPaneCreation}/>
     
     {#if pinnedCount > 0}
     <div class="px-3 pt-3 border-t-2 border-(--theme)">
@@ -372,6 +357,7 @@
     .panes {
         @apply p-3 gap-2 flex flex-wrap;
     }
+
     .panes-inner {
         @apply gap-2 flex flex-wrap;
     }
@@ -380,6 +366,7 @@
 		.panes {
             @apply place-content-center;
 		}
+        
         .panes-inner {
             @apply grid grid-flow-row grid-cols-2 gap-2;
         }

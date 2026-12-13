@@ -38,7 +38,7 @@
 	<AuthBar/>
 	<PortBar/>
 
-	<div class="absolute right-0 pr-3 z-0">
+	<div class="absolute right-0 pr-3">
 		<button onclick={toggle} class="pane-s pane-hover p-1">
 		<div class="px-1">
 			{#if darkmode}
