@@ -43,7 +43,7 @@
     $effect(() => {
         //console.log(styleClasses)
         if ((styleClasses === "min-w-52 min-h-52 w-52 h-52") || (styleClasses === "min-w-44 min-h-44 w-44 h-44")) {
-            console.log("overwriting")
+            //console.log("overwriting")
             if (smallScreen.current) {
                 styleClasses = "min-w-44 min-h-44 w-44 h-44"
             } else {

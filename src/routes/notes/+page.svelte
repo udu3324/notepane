@@ -5,6 +5,7 @@
 	import Pane from "./Pane.svelte";
 	import Navbar from "../Navbar.svelte";
 	import { between } from "$lib";
+	import Searchbar from "./Searchbar.svelte";
 	//import { Carta, MarkdownEditor } from "carta-md";
     //import 'carta-md/default.css';
 
@@ -215,11 +216,39 @@
 
 	let valueMD = ""
     */
+
+    let search_str
+    let hideSearch = 'hidden'
+    let searchStatus = '...'
+    $: {
+        if (search_str) {
+            let count = 0
+            
+            notes.forEach(note => {
+                let contains = note.markdown.toLowerCase().includes(search_str.toLowerCase())
+                if (!contains) {
+                    return
+                }
+                
+                if (allActive) {
+                    count++
+                } else if (urlActive && note.public_url) {
+                    count++
+                } else if (publicActive && note.public_pane) {
+                    count++
+                }
+            });
+
+            searchStatus = `${count} pane(s) found`
+        }
+    }
 </script>
 
 <svelte:head>
     <title>{htmlTitle}</title>
 </svelte:head>
+
+<Searchbar bind:search_string={search_str} bind:innercsssearch={hideSearch} bind:search_status={searchStatus}/>
 
 {#if selectedReadyToShow}
 <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -233,7 +262,7 @@
 
             <div class="text-xs place-content-center">
                 <input id="ppi" on:input={() => submitModification(undefined, undefined, undefined, !pinned)} type="checkbox" bind:checked={pinned}>
-                <label for="ppi" class="select-none" title="Pin this note">Pinned</label>
+                <label for="ppi" class="select-none" title="Pin this note">Pin</label>
 
                 <input id="ppu" on:input={() => submitModification(undefined, !publicURL, undefined, undefined)} type="checkbox" bind:checked={publicURL}>
                 <label for="ppu" class="select-none" title="Create a sharable url">Public URL</label>
@@ -282,6 +311,7 @@
     </div>
 
     <div class="px-3 pt-3">
+        <button class:active={hideSearch === '' ? true : false} class="outer mr-1" on:click={() => {hideSearch = ''}}>search</button>
         <button on:click={() => setFilter("all")} class:active={allActive} class="outer mr-1">all <span class="text-sm">({allCount})</span></button>
         <button on:click={() => setFilter("url")} class:active={urlActive} class="outer mr-1">public url <span class="text-sm">({publicURLCount})</span></button>
         <button on:click={() => setFilter("public")} class:active={publicActive} class="outer">public pane <span class="text-sm">({publicPaneCount})</span></button>
@@ -291,11 +321,29 @@
             {#each notes as note (note.id)}
                 {#if !note.pinned}
                     {#if allActive}
+                        {#if search_str}
+                            {#if note.markdown.toLowerCase().includes(search_str.toLowerCase())}
+                            <Pane note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
+                            {/if}
+                        {:else}
                         <Pane note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
+                        {/if}
                     {:else if urlActive && note.public_url}
+                        {#if search_str}
+                            {#if note.markdown.toLowerCase().includes(search_str.toLowerCase())}
+                            <Pane note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
+                            {/if}
+                        {:else}
                         <Pane note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
+                        {/if}
                     {:else if publicActive && note.public_pane}
+                        {#if search_str}
+                            {#if note.markdown.toLowerCase().includes(search_str.toLowerCase())}
+                            <Pane note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
+                            {/if}
+                        {:else}
                         <Pane note={note} styleMobile="overflow: hidden" onFocus={() => {selected = note}}/>
+                        {/if}
                     {/if}
                 {/if}
             {/each}
