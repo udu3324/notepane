@@ -27,7 +27,7 @@ textarea {
 }
 
 .pane-l {
-    @apply border-t-2 border-l-2            border-r-8 border-solid border-(--theme);
+    @apply border-t-2 border-l-2 border-r-8            border-solid border-(--theme);
     @apply text-(--theme);
 }
 
@@ -42,6 +42,10 @@ textarea {
 
 .pane-active {
     @apply outline-2 outline-(--accent);
+}
+
+.pane-active-2 {
+    @apply outline-2 outline-dashed outline-(--accent);
 }
 
 .pane-size-limit-full {

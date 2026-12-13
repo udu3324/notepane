@@ -304,10 +304,11 @@
         </div>
     </div>
     
+    {#if pinnedCount > 0}
     <div class="px-3 pt-3 border-t-2 border-(--theme)">
         <button class="pane-s mr-1">pinned <span class="text-sm">({pinnedCount})</span></button>
     </div>
-    <div class="panes border-b-2 border-(--theme)">
+    <div class="p-3">
         <div class="panes-inner">
             {#each notes as note (note.id)}
                 {#if note.pinned}
@@ -316,9 +317,10 @@
             {/each}
         </div>
     </div>
-
-    <div class="px-3 pt-3">
-        <button class:pane-active={hideSearch === '' ? true : false} class="pane-s pane-hover mr-1" onclick={() => {hideSearch = ''}}>search</button>
+    {/if}
+    
+    <div class="px-3 pt-3 border-t-2 border-(--theme)">
+        <button class:pane-active-2={hideSearch === '' ? true : false} class="pane-s pane-hover hover:outline-dashed mr-1" onclick={() => {hideSearch = ''}}>search</button>
         <button onclick={() => setFilter("all")} class:pane-active={allActive} class="pane-s pane-hover mr-1">all <span class="text-sm">({allCount})</span></button>
         <button onclick={() => setFilter("url")} class:pane-active={urlActive} class="pane-s pane-hover mr-1">public url <span class="text-sm">({publicURLCount})</span></button>
         <button onclick={() => setFilter("public")} class:pane-active={publicActive} class="pane-s pane-hover">public pane <span class="text-sm">({publicPaneCount})</span></button>
