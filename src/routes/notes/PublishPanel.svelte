@@ -4,7 +4,7 @@
 
 <div class="flex place-content-center m-3">
     <div class="pane-l">
-        <textarea bind:value={text} type="text" placeholder="markdown" class="block w-full min-h-52 min-w-96 resize max-h-[50vh] max-w-[calc(100vh-8rem)]"></textarea>
+        <textarea bind:value={text} type="text" placeholder="markdown" class="block w-full min-h-52 min-w-96 resize max-h-[50vh] max-w-[calc(100vh-10rem)]"></textarea>
         <!--<MarkdownEditor bind:valueMD {carta} />-->
         <div class="flex justify-between text-(--theme-background) bg-(--theme) font-mono w-full">
             <button onclick={publish} class="pl-2 hover:underline">Publish</button>

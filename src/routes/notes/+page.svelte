@@ -7,6 +7,7 @@
 	import { between } from "$lib";
 	import SearchBar from "./SearchBar.svelte";
 	import PublishPanel from "./PublishPanel.svelte";
+	import EditorOverlay from "./EditorOverlay.svelte";
 	//import { Carta, MarkdownEditor } from "carta-md";
     //import 'carta-md/default.css';
 
@@ -88,7 +89,7 @@
         })
     }
 
-    function submitNotesAddition() {
+    function submitNoteToPublish() {
         if (input.length === 0) return
         
         fetch('/api/notes/create', {
@@ -258,27 +259,19 @@
 </svelte:head>
 
 {#if selectedReadyToShow}
-<!-- svelte-ignore a11y_click_events_have_key_events -->
-<!-- svelte-ignore a11y_no_static_element_interactions -->
-<div onclick={unselect} onpointerdown={pointerDownEvent} ontouchstart={unselect} class="fixed grid h-screen w-screen place-content-center bg-black/50">
-    <div onclick={(e) => e.stopPropagation()} ontouchstart={(e) => e.stopPropagation()} id="selection" class="pane-l bg-(--theme-background)">
-        <textarea oninput={(e) => submitNotesModification(e.target.value, undefined, undefined, undefined)} bind:value={textAreaMarkdown} placeholder="empty" class="w-full min-h-96 min-w-96 resize pane-size-limit-full"></textarea>
-
-        <div class="bg-(--theme) text-(--theme-background) flex justify-between font-mono">
-            <button onclick={() => submitNotesDeletion(selected.id)} class="pl-2">Delete</button>
-
-            <div class="text-xs place-content-center">
-                <input id="ppi" oninput={() => submitNotesModification(undefined, undefined, undefined, !pinned)} type="checkbox" bind:checked={pinned}>
-                <label for="ppi" class="select-none" title="Pin this note">Pin</label>
-
-                <input id="ppu" oninput={() => submitNotesModification(undefined, !publicURL, undefined, undefined)} type="checkbox" bind:checked={publicURL}>
-                <label for="ppu" class="select-none" title="Create a sharable url">Public URL</label>
-                <input id="ppp" oninput={() => submitNotesModification(undefined, undefined, !publicPane, undefined)} type="checkbox" bind:checked={publicPane}>
-                <label for="ppp" class="select-none" title="Display it publicly on the front page">Public Pane</label>
-            </div>
-        </div>
-    </div>
-</div>
+<EditorOverlay
+    buttonUnselect={unselect} 
+    pointerDown={pointerDownEvent} 
+    buttonDelete={() => submitNotesDeletion(selected.id)} 
+    inputTextarea={(e) => submitNotesModification(e.target.value, undefined, undefined, undefined)} 
+    bind:text={textAreaMarkdown} 
+    checkboxPinned={() => submitNotesModification(undefined, undefined, undefined, !pinned)} 
+    checkboxPublicURL={() => submitNotesModification(undefined, !publicURL, undefined, undefined)} 
+    checkboxPublicPane={() => submitNotesModification(undefined, undefined, !publicPane, undefined)} 
+    bind:pinned={pinned} 
+    bind:publicURL={publicURL} 
+    bind:publicPane={publicPane}
+/>
 {/if}
 
 {#if authenticated}
@@ -287,7 +280,7 @@
 <Navbar/>
 
 <div>
-    <PublishPanel bind:text={input} bind:publish={submitNotesAddition} bind:publicURLCheckbox={publicURLCreation} bind:publicPaneCheckbox={publicPaneCreation}/>
+    <PublishPanel bind:text={input} publish={submitNoteToPublish} bind:publicURLCheckbox={publicURLCreation} bind:publicPaneCheckbox={publicPaneCreation}/>
     
     {#if pinnedCount > 0}
     <div class="px-3 pt-3 border-t-2 border-(--theme)">
@@ -348,11 +341,6 @@
 
 <style lang="postcss">
     @reference "tailwindcss";
-
-    textarea {
-        @apply text-(--theme);
-        margin-bottom: -6px;
-    }
 
     .panes {
         @apply p-3 gap-2 flex flex-wrap;
