@@ -24,10 +24,11 @@ input {
 
 textarea {
     @apply focus-within:outline-2 focus-within:outline-(--accent);
+    @apply px-1;
 }
 
-textarea {
-    @apply px-1;
+input[type="checkbox"] {
+    @apply focus:outline-hidden;
 }
 
 .pane-l {

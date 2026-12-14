@@ -1,5 +1,5 @@
 {
-    "name": "Notepane",
+    "name": "notepane",
     "description": "A note taking app that allows you to easily take notes and share them to the public.",
     "display": "standalone",
     "start_url": "/",
@@ -20,11 +20,46 @@
     ],
     "screenshots": [
         {
-            "src": "assets/app-screenshot.png",
+            "src": "assets/screenshot1.png",
             "sizes": "1280x720",
             "type": "image/png",
             "form_factor": "wide",
-            "label": "icon"
+            "label": "Screenshot of notepane on the notes page"
+        },
+        {
+            "src": "assets/screenshot2.png",
+            "sizes": "1280x720",
+            "type": "image/png",
+            "form_factor": "wide",
+            "label": "Screenshot of notepane in dark mode on the notes page, editing a note."
+        },
+        {
+            "src": "assets/screenshot3.png",
+            "sizes": "1280x720",
+            "type": "image/png",
+            "form_factor": "wide",
+            "label": "Screenshot of notepane on the home page with public notes visible."
+        },
+        {
+            "src": "assets/screenshot1m.png",
+            "sizes": "367x822",
+            "type": "image/png",
+            "platform": "ios",
+            "label": "Screenshot of notepane on the notes page"
+        },
+        {
+            "src": "assets/screenshot2m.png",
+            "sizes": "367x822",
+            "type": "image/png",
+            "platform": "ios",
+            "label": "Screenshot of notepane in dark mode on the notes page, editing a note."
+        },
+        {
+            "src": "assets/screenshot3m.png",
+            "sizes": "367x822",
+            "type": "image/png",
+            "platform": "ios",
+            "label": "Screenshot of notepane on the home page with public notes visible."
         }
     ]
 }
