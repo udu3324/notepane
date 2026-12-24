@@ -1,6 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
-	import Pane from '../Pane.svelte';
+	import Pane from '$lib/components/Pane.svelte';
 	import { page } from '$app/stores';
     
     export let data

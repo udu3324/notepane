@@ -2,12 +2,12 @@
 	import { goto } from "$app/navigation";
     import { resolve } from "$app/paths";
 	import { onMount } from "svelte";
-	import Pane from "./Pane.svelte";
-	import Navbar from "../Navbar.svelte";
+	import Pane from "$lib/components/Pane.svelte";
+	import Navbar from "$lib/navigation/Navbar.svelte";
 	import { between } from "$lib";
-	import SearchBar from "./SearchBar.svelte";
-	import PublishPanel from "./PublishPanel.svelte";
-	import EditorOverlay from "./EditorOverlay.svelte";
+	import SearchBar from "$lib/components/SearchBar.svelte";
+	import PublishPanel from "$lib/components/PublishPanel.svelte";
+	import EditorOverlay from "$lib/components/EditorOverlay.svelte";
 	//import { Carta, MarkdownEditor } from "carta-md";
     //import 'carta-md/default.css';
 

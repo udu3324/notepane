@@ -1,7 +1,7 @@
 <script>
 	import { onMount } from "svelte";
-	import Pane from "./notes/Pane.svelte";
-	import Navbar from "./Navbar.svelte";
+	import Pane from "$lib/components/Pane.svelte";
+	import Navbar from "$lib/navigation/Navbar.svelte";
 
 	let notes
 
