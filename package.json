@@ -4,7 +4,7 @@
 	"version": "0.0.1",
 	"type": "module",
 	"scripts": {
-		"dev": "vite dev --host",
+		"dev": "docker compose -f compose.yaml -f compose.dev.yaml up -d --wait && vite dev --host",
 		"build": "vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
@@ -33,7 +33,6 @@
 	},
 	"dependencies": {
 		"@fortawesome/fontawesome-free": "^7.1.0",
-		"@sveltejs/adapter-vercel": "^6.3.3",
 		"carta-md": "^4.11.1",
 		"postgres": "^3.4.8",
 		"rate-limiter-flexible": "^9.1.1"

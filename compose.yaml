@@ -7,14 +7,16 @@ services:
         WEBHOOK: ${WEBHOOK}
         POSTGRES_USER: ${POSTGRES_USER}
         POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-        POSTGRES_HOSTNAME: ${POSTGRES_HOSTNAME}
         POSTGRES_DB: ${POSTGRES_DB}
     restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOSTNAME}:5432/${POSTGRES_DB}
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
       DOCKER_ENV: 1
       POSTGRES_SSL: "false"  # Disable SSL for Docker\
       ORIGIN: ${ORIGIN}
@@ -39,10 +41,7 @@ services:
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_HOSTNAME: ${POSTGRES_HOSTNAME}
       POSTGRES_DB: ${POSTGRES_DB}
-    ports:
-      - "5432:5432" 
     volumes:
       - ./data/postgres:/var/lib/postgresql
     healthcheck:
@@ -60,7 +59,6 @@ services:
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_HOSTNAME: ${POSTGRES_HOSTNAME}
       POSTGRES_DB: ${POSTGRES_DB}
       BACKUP_INTERVAL: ${BACKUP_INTERVAL}
     volumes:

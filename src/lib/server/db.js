@@ -1,8 +1,14 @@
-import { POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_HOSTNAME, POSTGRES_DB } from '$env/static/private'
+import { dev } from '$app/environment'
+import { env } from '$env/dynamic/private'
 import postgres from 'postgres'
 
-const sql = postgres(`postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOSTNAME}:5432/${POSTGRES_DB}`, {
-    ssl: process.env.NODE_ENV === 'production' && process.env.POSTGRES_SSL === 'true'
+const sql = postgres({
+    host: dev ? 'localhost' : 'db',
+    port: 5432,
+    user: env.POSTGRES_USER,
+    password: env.POSTGRES_PASSWORD,
+    database: env.POSTGRES_DB,
+    ssl: env.POSTGRES_SSL === 'true'
 })
 
 export default sql

@@ -38,8 +38,6 @@ fetch("https://notepane-self-host-url.com/api/auth", {
 ## dev enviornment setup
 
 ```sh
-docker compose up db
-
 npm run dev
 ```
 
@@ -52,8 +50,6 @@ PASSWORD=1234
 POSTGRES_USER=postgres
 # have a secure password!
 POSTGRES_PASSWORD=pass
-# either db (or localhost) in development, but should be your pgdb's host ip
-POSTGRES_HOSTNAME=localhost
 POSTGRES_DB=notepanedb
 
 # in seconds
