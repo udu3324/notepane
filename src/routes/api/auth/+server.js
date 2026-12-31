@@ -3,7 +3,7 @@ import { consume, ratelimit } from "$lib/server/ratelimit"
 import { sendWebhook } from "$lib/server/webhook"
 
 export async function GET({ request, getClientAddress }) {
-    const ip = request.headers.get("x-forwarded-for") || getClientAddress()
+    const ip = getClientAddress()
     const success = await consume(ip)
 
     if (!success) {
