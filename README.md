@@ -46,6 +46,7 @@ npm run dev
 ```env
 # this is the password to notepane
 PASSWORD=1234
+WEB_PORT=3000
 
 POSTGRES_USER=postgres
 # have a secure password!

@@ -21,7 +21,7 @@ services:
       POSTGRES_SSL: "false"  # Disable SSL for Docker\
       ORIGIN: ${ORIGIN}
     ports:
-      - '3000:3000'
+      - "${WEB_PORT:-3000}:3000"
   
   db:
     image: postgres:18

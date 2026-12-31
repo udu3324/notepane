@@ -4,7 +4,8 @@
 	"version": "0.0.1",
 	"type": "module",
 	"scripts": {
-		"dev": "docker compose -f compose.yaml -f compose.dev.yaml up -d --wait && vite dev --host",
+		"dev": "docker compose -f compose.yaml -f compose.dev.yaml up -d --wait db && vite dev --host",
+		"dev:stop": "docker compose -f compose.yaml -f compose.dev.yaml stop",
 		"build": "vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
