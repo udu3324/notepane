@@ -1,9 +1,10 @@
 import { PASSWORD } from "$env/static/private"
+import { clientIP } from "$lib/server/clientIP.js"
 import { consume, ratelimit } from "$lib/server/ratelimit"
 import { sendWebhook } from "$lib/server/webhook"
 
 export async function GET({ request, getClientAddress }) {
-    const ip = getClientAddress()
+    const ip = clientIP(request, getClientAddress)
     const success = await consume(ip)
 
     if (!success) {

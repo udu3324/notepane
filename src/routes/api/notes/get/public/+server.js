@@ -1,8 +1,9 @@
+import { clientIP } from '$lib/server/clientIP'
 import * as Notes from '$lib/server/notes'
 import { consume } from "$lib/server/ratelimit"
 
 export async function GET({ request, getClientAddress }) {
-    const ip = getClientAddress()
+    const ip = clientIP(request, getClientAddress)
     const success = await consume(ip)
     
     if (!success) {
