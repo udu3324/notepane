@@ -47,6 +47,7 @@ npm run dev
 # this is the password to notepane
 PASSWORD=1234
 WEB_PORT=3000
+TRUSTED_IP_HEADER=cf-connecting-ip
 
 POSTGRES_USER=postgres
 # have a secure password!
