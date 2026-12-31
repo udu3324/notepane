@@ -95,6 +95,7 @@
         fetch('/api/notes/create', {
             method: "POST",
             headers: {
+                'content-type': 'application/json',
                 "authorization": `Bearer ${localStorage.getItem("key").replaceAll("\"", "")}`
             },
             body: JSON.stringify({
@@ -125,6 +126,7 @@
         fetch('/api/notes/remove', {
             method: "DELETE",
             headers: {
+                'content-type': 'application/json',
                 "authorization": `Bearer ${localStorage.getItem("key").replaceAll("\"", "")}`
             },
             body: JSON.stringify({

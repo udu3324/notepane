@@ -48,6 +48,7 @@
                 await fetch('/api/notes/create', {
                     method: "POST",
                     headers: {
+                        "content-type": "application/json",
                         "authorization": `Bearer ${localStorage.getItem("key").replaceAll("\"", "")}`
                     },
                     body: JSON.stringify({
@@ -74,6 +75,7 @@
                 await fetch('/api/notes/create', {
                     method: "POST",
                     headers: {
+                        "content-type": "application/json",
                         "authorization": `Bearer ${localStorage.getItem("key").replaceAll("\"", "")}`
                     },
                     body: JSON.stringify({
